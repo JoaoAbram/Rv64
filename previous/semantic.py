@@ -1,18 +1,20 @@
-from __future__ import annotations
-
-import load_previous  # Disponibiliza os módulos das etapas anteriores.
-
+# semantic.py
 from ast_nodes import Program
-from flow_analysis import check_flow
-from name_resolver import resolve_names
-from type_checker import check_types
-
+from name_resolver import NameResolver
+from type_checker import TypeChecker
 
 class SemanticAnalyzer:
-    """Nomes → tipos → fluxo. Uma passagem com erros impede as seguintes."""
-
     def analyze(self, program: Program) -> Program:
-        resolve_names(program)
-        check_types(program)
-        check_flow(program)
+        """
+        Executa as duas passagens da análise semântica.
+        """
+        # Passagem 1: Nomes e Escopos
+        resolver = NameResolver()
+        program = resolver.resolve(program)
+        
+        # Passagem 2: Verificacao de Tipos
+        # (Se a passagem 1 lancar SemanticError, a execucao nem chega aqui)
+        checker = TypeChecker()
+        program = checker.check(program)
+        
         return program
